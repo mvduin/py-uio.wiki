@@ -3,6 +3,7 @@ The `uio.MemRegion` class represents a region of memory (or memory-mapped regist
 * `dev.region( name ) -> MemRegion`
 * `dev.region( index ) -> MemRegion`
 * `dev.region() -> MemRegion` is the default region, i.e. index 0.
+
 You can also create subregions of an existing region `rgn`:
 * `rgn.subregion( offset, size, name ) -> MemRegion`  (name is optional and defaults to `None`)
 * `dev.subregion( offset, size, name ) -> MemRegion` creates a subregion of `dev.region()`
@@ -32,6 +33,8 @@ If the memory region is mappable, there are various ways of accessing it:
 
 `rgn.read( type, offset ) -> type` where `type` is a ctypes data type object reads an instance of this type from the memory region at given offset. For example, `rgn.read( ctypes.c_uint32 * 4, offset )` would read four 32-bit unsigned integers.
 
+As a shorthand, you can read from / write to the default region of a device using `dev.read( ... )` / `dev.write( ... )`.
+
 # Direct mapping of device memory
 
 `rgn.map() -> memoryview` returns a [memoryview](https://docs.python.org/3/library/stdtypes.html#memoryview) which directly represents the memory region.
@@ -44,3 +47,4 @@ data = rgn.map( ctypes.c_uint32 * 4 )
 print( data[0] )   # <-- this reads from device memory
 data[1] = 42       # <-- this writes to device memory
 ```
+As a shorthand, you can map (part of) the default region of a device using `dev.map( ... )`.
