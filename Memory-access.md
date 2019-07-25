@@ -1,3 +1,35 @@
+# Summary
+
+Both `uio.device.Uio` and `uio.device.MemRegion` support the following methods:
+* `.map() -> memoryview`
+* `.map( length, offset ) -> memoryview`
+* `.read( length, offset ) -> bytes`
+* `.write( data, offset )` where `data` is a `bytes` object or some other object supporting the buffer interface
+* `.map( SomeCtypesType, offset ) -> SomeCtypesType` where `SomeCtypesType` is some class provided by python's `ctypes` module
+
+In all cases the `offset` argument is optional and defaults to zero.
+
+**Summary for uio_pruss:**
+
+If `pruss` is an instance of the `uio.ti.icss.Icss` class (which is a
+subclass of `uio.device.Uio`), then the methods above therefore are available
+on both  `pruss` itself and the various `uio.device.MemRegion` objects you can
+find among its attributes:
+* `pruss.dram0` (offset `0x00000` in pruss, up to 8KB)
+* `pruss.dram1` (offset `0x02000` in pruss, up to 8KB)
+* `pruss.dram2` (offset `0x10000` in pruss, up to 64KB)
+* `pruss.iram0` (offset `0x34000` in pruss, up to 16KB)
+* `pruss.iram1` (offset `0x38000` in pruss, up to 16KB)
+* `pruss.ddr` (separate memory region outside pruss itself)
+* `pruss.core0.iram` (same as `pruss.iram0`)
+* `pruss.core1.iram` (same as `pruss.iram1`)
+* `pruss.core0.dram` (same as `pruss.dram0`)
+* `pruss.core1.dram` (same as `pruss.dram1`)
+* `pruss.core0.peer_dram` (same as `pruss.dram1`)
+* `pruss.core1.peer_dram` (same as `pruss.dram0`)
+* `pruss.core0.shared_dram` (same as `pruss.dram2`)
+* `pruss.core1.shared_dram` (same as `pruss.dram2`)
+
 # Device memory regions
 The `uio.device.MemRegion` class represents a region of memory (or memory-mapped registers) associated with an uio device. You can access the top-level memory regions of an `uio.device.Uio` instance `dev` by name or by index:
 * `dev.region( name ) -> MemRegion`
