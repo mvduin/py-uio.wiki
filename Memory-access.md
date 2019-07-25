@@ -1,5 +1,5 @@
 # Device memory regions
-The `uio.MemRegion` class represents a region of memory (or memory-mapped registers) associated with an uio device. You can access the top-level memory regions of an `uio.Uio` instance `dev` by name or by index:
+The `uio.device.MemRegion` class represents a region of memory (or memory-mapped registers) associated with an uio device. You can access the top-level memory regions of an `uio.device.Uio` instance `dev` by name or by index:
 * `dev.region( name ) -> MemRegion`
 * `dev.region( index ) -> MemRegion`
 * `dev.region() -> MemRegion` is the default region, i.e. index 0.
